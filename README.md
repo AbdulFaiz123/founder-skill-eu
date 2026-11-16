@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/AbdulFaiz123/founder-skill-eu/actions/workflows/tests.yml/badge.svg)](https://github.com/AbdulFaiz123/founder-skill-eu/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)
+![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
 
 **Test a business idea in Europe before you spend a euro on it.** Eleven Claude
