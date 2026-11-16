@@ -1,14 +1,79 @@
 # The Founder skill, EU edition
 
-Eleven Claude skills that test a business before you launch it, adapted for
-Europe and Germany. A fork of [founder-skill](https://github.com/Jakeschincariol/founder-skill)
-by Jake Schincariol (MIT), with the four reliability bugs from its audit fixed.
-No signup, no API key, nothing to connect.
+[![tests](https://github.com/AbdulFaiz123/founder-skill-eu/actions/workflows/tests.yml/badge.svg)](https://github.com/AbdulFaiz123/founder-skill-eu/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)
+![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
 
-`skills/founder-board` `skills/founder-marketing` `skills/founder-cfo`
-`skills/founder-consumer` `skills/founder-launch` `skills/founder-pricing`
-`skills/founder-offer` `skills/founder-competitors` `skills/founder-brand`
-`skills/founder-ops` `skills/founder-plan`
+**Test a business idea in Europe before you spend a euro on it.** Eleven Claude
+skills act as your board, CFO, buyer panel, pricing, marketing, brand, operations
+and launch team, and they know the rules a US template does not: prices with
+VAT, the German Kleinunternehmer limit, Minijobs and employer contributions,
+GDPR, Impressum and EU consumer law.
+
+No signup, no API key, nothing to connect. Python standard library only.
+
+A fork of [founder-skill](https://github.com/Jakeschincariol/founder-skill)
+by Jake Schincariol (MIT), with the four reliability bugs from its audit fixed.
+
+## Quick start
+
+As a Claude Code plugin:
+
+```
+/plugin marketplace add AbdulFaiz123/founder-skill-eu
+/plugin install founder-skill-eu@founder-skill-eu
+```
+
+Or copy the skills (commands are then `/founder-board` and so on):
+
+```bash
+git clone https://github.com/AbdulFaiz123/founder-skill-eu
+cp -r founder-skill-eu/skills/founder-* ~/.claude/skills/
+```
+
+Then describe your idea and start with the cheapest first look:
+
+```
+/founder-board     I want to open a matcha bar at Rosenthaler Platz in Berlin
+/founder-consumer  --quick
+```
+
+## What you get
+
+The CFO on the example in this repo (a Berlin matcha café, 5,90 € a cup incl.
+19% VAT), straight from `skills/founder-cfo/example.json`:
+
+```
+| line                                      | per cup  |
+| Price the customer pays (incl. 19% VAT)   |  5,90 €  |
+| VAT you pass to the tax office            | -0,94 €  |
+| Net price                                 |  4,96 €  |
+| Matcha, oat milk, cup, card fees          | -1,39 €  |
+| Contribution                              |  3,57 €  |
+
+Fixed costs 11.842 € a month, incl. 2 baristas at 2.600 € gross
++ 546 € employer costs each, and 2 Minijobs at 603 € + 187 €.
+
+Break-even: 111 cups a day. Margin at the planned 260 a day: 41%.
+```
+
+A US-style calculator would have counted the 0,94 € of VAT as revenue and left
+out the employer contributions: both make a café look more profitable than it is.
+
+| skill | what it does |
+| --- | --- |
+| `founder-board` | three board members score the idea and vote fund, fund with conditions, or pass |
+| `founder-competitors` | direct and indirect competitors, prices and public complaints, with links |
+| `founder-consumer` | a panel of 20 or 100 simulated buyers: who buys, who passes, and why |
+| `founder-pricing` | Van Westendorp price range from the panel, against competitors and margin |
+| `founder-offer` | turns the reasons people passed into an offer, then re-tests it |
+| `founder-cfo` | unit economics, break-even, year 1 month by month, cash needed |
+| `founder-marketing` | positioning, channels, a dated 30-day campaign |
+| `founder-brand` | name (with trademark checks), voice, look |
+| `founder-ops` | suppliers, staffing, routines, permits, risks |
+| `founder-launch` | a cheap real-world test first, then a dated countdown |
+| `founder-plan` | one business plan, with a verdict computed from the numbers |
 
 ## What is different from the original
 
@@ -53,17 +118,6 @@ in the brief, and objections like card vs cash, packaging waste and "is it bio?"
 4. **`--quick` did nothing.** `panel.py init --quick` now deals 20 buyers, and
    the skill passes it through.
 
-## Install
-
-Copy the folders (commands are then `/founder-board` and so on):
-
-```bash
-cp -r skills/founder-* ~/.claude/skills/
-```
-
-Or project-local: copy them into your repo's `.claude/skills/`. The tools need
-Python 3.8 or newer, standard library only, no network.
-
 ## How to use it
 
 Run them in this order. Each one reads what the others wrote, in a `founder/`
@@ -73,14 +127,9 @@ folder in your project.
 board -> competitors -> consumer -> pricing -> offer -> cfo -> marketing -> brand -> ops -> launch -> plan
 ```
 
-The example in this repo is a matcha café at Rosenthaler Platz in Berlin, 5,90 €
-a cup with 19% VAT. With the example numbers each cup leaves 4,96 € net and
-3,57 € after its own costs, break-even is 111 cups a day, and the margin at the
-planned 260 cups a day is 41%. These are example inputs, not research: replace
-every one with real quotes.
-
-`/founder-consumer --quick` on an idea you are only thinking about is the
-cheapest first look (20 sub-agents instead of 100).
+You do not need all eleven. A useful short path is board, consumer `--quick`,
+offer, cfo. The example numbers in this repo are example inputs, not research:
+replace every one with real quotes.
 
 ## The tools
 
@@ -113,6 +162,12 @@ change and differ by country, Bundesland and city. The figures in the skills
 contribution estimates) were written in late 2026: check them against the
 official source, and have a Steuerberater and, where needed, a lawyer confirm
 before money moves.
+
+## Contributing
+
+Issues and pull requests are welcome, especially rules for other EU countries
+(Austria, the Netherlands, France, Spain...) and corrections to the German
+figures. Please run the tests before opening a PR.
 
 ## Contributors
 
