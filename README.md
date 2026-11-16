@@ -63,17 +63,17 @@ out the employer contributions: both make a café look more profitable than it i
 
 | skill | what it does |
 | --- | --- |
-| `founder-board` | three board members score the idea and vote fund, fund with conditions, or pass |
-| `founder-competitors` | direct and indirect competitors, prices and public complaints, with links |
-| `founder-consumer` | a panel of 20 or 100 simulated buyers: who buys, who passes, and why |
-| `founder-pricing` | Van Westendorp price range from the panel, against competitors and margin |
-| `founder-offer` | turns the reasons people passed into an offer, then re-tests it |
-| `founder-cfo` | unit economics, break-even, year 1 month by month, cash needed |
-| `founder-marketing` | positioning, channels, a dated 30-day campaign |
-| `founder-brand` | name (with trademark checks), voice, look |
-| `founder-ops` | suppliers, staffing, routines, permits, risks |
-| `founder-launch` | a cheap real-world test first, then a dated countdown |
-| `founder-plan` | one business plan, with a verdict computed from the numbers |
+| [`skills/founder-board`](skills/founder-board) | three board members score the idea and vote fund, fund with conditions, or pass |
+| [`skills/founder-competitors`](skills/founder-competitors) | direct and indirect competitors, prices and public complaints, with links |
+| [`skills/founder-consumer`](skills/founder-consumer) | a panel of 20 or 100 simulated buyers: who buys, who passes, and why |
+| [`skills/founder-pricing`](skills/founder-pricing) | Van Westendorp price range from the panel, against competitors and margin |
+| [`skills/founder-offer`](skills/founder-offer) | turns the reasons people passed into an offer, then re-tests it |
+| [`skills/founder-cfo`](skills/founder-cfo) | unit economics, break-even, year 1 month by month, cash needed |
+| [`skills/founder-marketing`](skills/founder-marketing) | positioning, channels, a dated 30-day campaign |
+| [`skills/founder-brand`](skills/founder-brand) | name (with trademark checks), voice, look |
+| [`skills/founder-ops`](skills/founder-ops) | suppliers, staffing, routines, permits, risks |
+| [`skills/founder-launch`](skills/founder-launch) | a cheap real-world test first, then a dated countdown |
+| [`skills/founder-plan`](skills/founder-plan) | one business plan, with a verdict computed from the numbers |
 
 ## What is different from the original
 
