@@ -44,19 +44,7 @@ Then describe your idea and start with the cheapest first look:
 The CFO on the example in this repo (a Berlin matcha café, 5,90 € a cup incl.
 19% VAT), straight from `skills/founder-cfo/example.json`:
 
-```
-| line                                      | per cup  |
-| Price the customer pays (incl. 19% VAT)   |  5,90 €  |
-| VAT you pass to the tax office            | -0,94 €  |
-| Net price                                 |  4,96 €  |
-| Matcha, oat milk, cup, card fees          | -1,39 €  |
-| Contribution                              |  3,57 €  |
-
-Fixed costs 11.842 € a month, incl. 2 baristas at 2.600 € gross
-+ 546 € employer costs each, and 2 Minijobs at 603 € + 187 €.
-
-Break-even: 111 cups a day. Margin at the planned 260 a day: 41%.
-```
+![CFO output for the Berlin matcha café example: VAT split out, employer costs added, break-even 111 cups a day](docs/cfo-example.png)
 
 A US-style calculator would have counted the 0,94 € of VAT as revenue and left
 out the employer contributions: both make a café look more profitable than it is.
